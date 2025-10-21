@@ -1,0 +1,17 @@
+# This is a config for E2B sandbox template.
+# You can use template ID (3jgrv2m98wjn8xuy7yj7) or template name (codemuse-nextjs-test-2) to create a sandbox:
+
+# Python SDK
+# from e2b import Sandbox, AsyncSandbox
+# sandbox = Sandbox.create("codemuse-nextjs-test-2") # Sync sandbox
+# sandbox = await AsyncSandbox.create("codemuse-nextjs-test-2") # Async sandbox
+
+# JS SDK
+# import { Sandbox } from 'e2b'
+# const sandbox = await Sandbox.create('codemuse-nextjs-test-2')
+
+team_id = "226f55e1-40d8-4951-bef1-d1368e047c1a"
+start_cmd = "/compile_page.sh"
+dockerfile = "e2b.Dockerfile"
+template_name = "codemuse-nextjs-test-2"
+template_id = "3jgrv2m98wjn8xuy7yj7"

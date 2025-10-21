@@ -7,7 +7,9 @@ import { useMutation } from "@tanstack/react-query";
 import { useState } from "react";
 import { toast } from "sonner";
 
-export default function Home() {
+export default function Page() {
+
+
   const [value, setValue] = useState("");
   const trpc = useTRPC();
   const invoke = useMutation(
