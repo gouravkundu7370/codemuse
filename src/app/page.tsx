@@ -2,8 +2,7 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useTRPC } from "@/trpc/client";
-
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useMutation } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -34,6 +33,7 @@ export default function Page() {
          onClick={() => createProject.mutate({ value })}
        >
          Submit
+
        </Button>
      </div>
      {/* {JSON.stringify(messages)} */}

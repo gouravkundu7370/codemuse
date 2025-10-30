@@ -1,11 +1,34 @@
 import { inngest } from "@/inngest/client";
 import { prisma } from "@/lib/db";
 import { baseProcedure, createTRPCRouter } from "@/trpc/init";
-import {generateSlug} from "random-word-slugs"
+import { TRPCError } from "@trpc/server";
+import { generateSlug } from "random-word-slugs";
 import z from "zod";
 
-
 export const projectsRouter = createTRPCRouter({
+  getOne: baseProcedure
+    .input(z.object({ id: z.string().min(1, { message: "Id is required" }) }))
+    .query(async ({ input }) => {
+      const existingProject = await prisma.project.findUnique({
+        where: {
+          id: input.id,
+        },
+      });
+
+      if (!existingProject) {
+        throw new TRPCError({
+          code: "NOT_FOUND",
+          message: "Project not found",
+        });
+      }
+
+      const projects = await prisma.project.findMany({
+        orderBy: {
+          updatedAt: "desc",
+        },
+      });
+      return projects;
+    }),
   getMany: baseProcedure.query(async () => {
     const projects = await prisma.project.findMany({
       orderBy: {
