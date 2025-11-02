@@ -10,15 +10,19 @@ import {
 import { Sandbox } from "@e2b/code-interpreter";
 import z from "zod";
 import { inngest } from "./client";
-import { getSandbox, lastAssistantTextMessageContent, parseAgentOutput } from "./utils";
+import {
+  getSandbox,
+  lastAssistantTextMessageContent,
+  parseAgentOutput,
+} from "./utils";
 import { FRAGMENT_TITLE_PROMPT, PROMPT, RESPONSE_PROMPT } from "@/prompt";
 import { prisma } from "@/lib/db";
+import { SANDBOX_TIMEOUT } from "./types";
 
 interface AgentState {
   summary: string;
   files: { [path: string]: string };
 }
-
 
 export const codeAgentFunction = inngest.createFunction(
   { id: "code-agent" },
@@ -26,6 +30,7 @@ export const codeAgentFunction = inngest.createFunction(
   async ({ event, step }) => {
     const sandboxId = await step.run("get-sandbox-id", async () => {
       const sandbox = await Sandbox.create("codemuse-nextjs-test-2");
+      await sandbox.setTimeout(SANDBOX_TIMEOUT);
       return sandbox.sandboxId;
     });
 
@@ -41,6 +46,7 @@ export const codeAgentFunction = inngest.createFunction(
           orderBy: {
             createdAt: "desc",
           },
+          take: 5,
         });
         for (const message of messages) {
           formattedMessages.push({
@@ -49,7 +55,7 @@ export const codeAgentFunction = inngest.createFunction(
             content: message.content,
           });
         }
-        return formattedMessages;
+        return formattedMessages.reverse();
       }
     );
 
@@ -235,8 +241,6 @@ export const codeAgentFunction = inngest.createFunction(
     const { output: responseOutput } = await responseGenerator.run(
       result.state.data.summary
     );
-
-
 
     const isError =
       !result.state.data.summary ||
